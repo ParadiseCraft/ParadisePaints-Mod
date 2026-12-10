@@ -12,3 +12,4 @@ rootProject.name = "ParadisePaints"
 include("minecraft-1.21.11")
 include("minecraft-26.1.2")
 include("minecraft-26.3")
+include("minecraft-26.4")

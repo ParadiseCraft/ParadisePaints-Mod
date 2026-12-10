@@ -2,7 +2,7 @@ import org.gradle.api.tasks.compile.JavaCompile
 import org.gradle.api.publish.maven.MavenPublication
 
 plugins {
-    id("net.fabricmc.fabric-loom") version "1.17.20"
+    id("net.fabricmc.fabric-loom") version "1.19.7"
     `maven-publish`
 }
 
@@ -119,11 +119,12 @@ publishing {
 }
 
 val collectArtifacts = tasks.register<Sync>("collectArtifacts") {
-    dependsOn(":jar", ":minecraft-1.21.11:remapJar", ":minecraft-26.1.2:jar", ":minecraft-26.3:jar")
+    dependsOn(":jar", ":minecraft-1.21.11:remapJar", ":minecraft-26.1.2:jar", ":minecraft-26.3:jar", ":minecraft-26.4:jar")
     into(layout.buildDirectory.dir("distributions"))
     from(layout.buildDirectory.dir("libs")) { include("paradisepaints-fabric-*.jar"); exclude("*sources*") }
     from(project(":minecraft-1.21.11").layout.buildDirectory.dir("libs")) { include("paradisepaints-fabric-*.jar"); exclude("*dev*", "*sources*") }
     from(project(":minecraft-26.1.2").layout.buildDirectory.dir("libs")) { include("paradisepaints-fabric-*.jar"); exclude("*sources*") }
     from(project(":minecraft-26.3").layout.buildDirectory.dir("libs")) { include("paradisepaints-fabric-*.jar"); exclude("*sources*") }
+    from(project(":minecraft-26.4").layout.buildDirectory.dir("libs")) { include("paradisepaints-fabric-*.jar"); exclude("*sources*") }
 }
 tasks.build { dependsOn(collectArtifacts) }
